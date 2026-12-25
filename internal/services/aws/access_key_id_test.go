@@ -4,8 +4,7 @@ import "testing"
 
 func TestAWSAccessKeyRuleMatchesSupportedPrefixes(t *testing.T) {
 	for _, key := range []string{
-		"AKIA1234567890ABCDEF", "ASIA1234567890ABCDEF", "AIDA1234567890ABCDEF", "AROA1234567890ABCDEF",
-		"AIPA1234567890ABCDEF", "ANPA1234567890ABCDEF", "ANVA1234567890ABCDEF", "ASCA1234567890ABCDEF",
+		"AKIA1234567890ABCDEF", "ASIA1234567890ABCDEF",
 	} {
 		if !AWSAccessKeyRule().Match("credential=" + key) {
 			t.Errorf("AWSAccessKeyRule did not match %q", key)

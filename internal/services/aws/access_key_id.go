@@ -6,7 +6,7 @@ import (
 	"github.com/KennedyJCodes/secret-detector/internal/rules"
 )
 
-var accessKeyIDPattern = regexp.MustCompile(`\b(?:AKIA|ASIA|AIDA|AROA|AIPA|ANPA|ANVA|ASCA)[A-Z0-9]{16}\b`)
+var accessKeyIDPattern = regexp.MustCompile(`\b(?:AKIA|ASIA)[A-Z0-9]{16}\b`)
 
 type accessKeyIDRule struct{ rules.Rule }
 
