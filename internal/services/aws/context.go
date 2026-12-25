@@ -12,6 +12,7 @@ var exampleMarkers = []string{"EXAMPLE", "SAMPLE", "PLACEHOLDER", "DUMMY", "TEST
 var keyContextTerms = map[string]struct{}{
 	"access": {}, "credential": {}, "credentials": {}, "key": {}, "keys": {},
 	"secret": {}, "secrets": {}, "token": {}, "tokens": {}, "aws": {},
+	"accesskeyid": {}, "awsaccesskeyid": {}, "akid": {}, "cred": {}, "creds": {},
 }
 
 const contextDistance = 48
@@ -68,7 +69,9 @@ func hasKeyContextTerm(context string) bool {
 
 func hasSecretKeyContextTerm(context string) bool {
 	for _, word := range contextWords(context) {
-		if word == "secret" || word == "secrets" || word == "credential" || word == "credentials" {
+		switch word {
+		case "secret", "secrets", "credential", "credentials", "cred", "creds",
+			"secretaccesskey", "awssecretaccesskey", "secretkey":
 			return true
 		}
 	}

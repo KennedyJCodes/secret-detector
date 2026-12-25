@@ -12,6 +12,14 @@ func TestAWSAccessKeyRuleMatchesSupportedPrefixes(t *testing.T) {
 	}
 }
 
+func TestAWSAccessKeyRuleMatchesCommonContextAliases(t *testing.T) {
+	for _, label := range []string{"accesskeyid", "awsaccesskeyid", "akid", "cred", "creds"} {
+		if !AWSAccessKeyRule().Match(label + "=AKIA1234567890ABCDEF") {
+			t.Errorf("AWSAccessKeyRule did not match alias %q", label)
+		}
+	}
+}
+
 func TestAWSAccessKeyRuleRejectsInvalidValues(t *testing.T) {
 	for _, text := range []string{
 		"AKIA1234567890ABCDE", "AKIA1234567890ABCDEFG", "akia1234567890abcdef", "ZZZZ1234567890ABCDEF", "",
